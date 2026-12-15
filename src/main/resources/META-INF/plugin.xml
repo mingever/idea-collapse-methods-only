@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.local.idea.collapse.methods</id>
+    <name>Collapse Methods Only</name>
+    <version>1.0.4</version>
+    <vendor>local</vendor>
+    <idea-version since-build="261"/>
+    <depends>com.intellij.modules.java</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="tools"
+                                 id="com.local.idea.collapse.settings"
+                                 displayName="Collapse Methods Only"
+                                 instance="com.local.idea.collapse.CollapseSettingsConfigurable"/>
+        <editorFactoryListener implementation="com.local.idea.collapse.MethodExpandListener"/>
+    </extensions>
+    <description><![CDATA[
+        Collapses the code folding categories selected in the plugin's own settings:
+        method bodies, documentation comments, other comments, imports, and file header.
+        These settings are independent of the IDE's "Fold by default" settings, which keep
+        controlling the initial folding state when a file is opened. When method bodies are
+        enabled, code blocks nested inside method bodies are kept expanded. Expanding a
+        method body can also expand folded parts of that method declaration (Javadoc,
+        annotations, and so on), controlled by a separate plugin setting.
+    ]]></description>
+    <actions>
+        <action id="com.local.idea.collapse.CollapseMethodsOnlyAction"
+                class="com.local.idea.collapse.CollapseMethodsOnlyAction"
+                text="Collapse Methods Only"
+                description="Collapse the folding categories configured in the Collapse Methods Only settings">
+            <add-to-group group-id="FoldingGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

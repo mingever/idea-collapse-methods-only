@@ -1,1 +1,26 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
 
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# 临时文件与日志
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.history/
+
+# 构建中间产物（build.ps1 生成）
+build/
+
+# dist/（插件打包产物）需要提交到仓库
